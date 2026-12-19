@@ -880,6 +880,9 @@ Third-party libraries, frameworks, datasets, models, and external components rem
              ## Development Updates
 
 This repository is actively maintained.
+### Development Update
+
+NeuroTwin continues to improve through collaborative development and research.
 ```
 
 <p align="center">
