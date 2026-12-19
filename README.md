@@ -876,10 +876,7 @@ Third-party libraries, frameworks, datasets, models, and external components rem
                  Adaptive Modeling
                          │
                          ▼
-             Updated Computational State
-             ## Development Updates
-
-This repository is actively maintained.
+#hello world
 ```
 
 <p align="center">
