@@ -14,8 +14,12 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
-from preprocessing import preprocess_subject
-from csp_features import CSPFeatureExtractor
+try:  # Support both `python src/evaluation.py` and `python -m src.evaluation`.
+    from .preprocessing import preprocess_subject
+    from .csp_features import CSPFeatureExtractor
+except ImportError:  # Script execution from the src directory.
+    from preprocessing import preprocess_subject
+    from csp_features import CSPFeatureExtractor
 
 
 SUBJECTS = list(range(1, 11))
