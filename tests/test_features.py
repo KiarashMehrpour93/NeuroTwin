@@ -35,7 +35,7 @@ def test_extract_features_returns_finite_epoch_channel_band_matrix():
 
 
 def test_extract_features_rejects_sampling_rate_too_low_for_all_bands():
-    epochs = FakeEpochs(np.ones((2, 2, 256)), sfreq=100.0)
+    epochs = FakeEpochs(np.ones((2, 2, 256)), sfreq=70.0)
 
     with pytest.raises(ValueError, match="at least 80 Hz"):
         extract_features(epochs)
