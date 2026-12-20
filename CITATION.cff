@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use NeuroTwin in your work, please cite the repository."
+title: "NeuroTwin"
+type: software
+authors:
+  - family-names: Mehrpour
+    given-names: Kiarash
+repository-code: "https://github.com/KiarashMehrpour93/NeuroTwin"
