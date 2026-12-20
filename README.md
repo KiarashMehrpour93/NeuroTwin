@@ -889,3 +889,58 @@ This repository is actively maintained.
 **NeuroTwin 3.0 — Research Prototype — 2026**
 
 </p>
+
+
+---
+
+## NeuroTwin 3.2 — Scientific Foundation
+
+The 3.2 foundation branch aligns the EEG preprocessing passband with the
+frequency-domain features and adds automated validation.
+
+### Updated EEG feature bands
+
+The updated feature extractor calculates log-mean Welch power for five
+non-duplicated bands:
+
+| Band | Frequency |
+| --- | ---: |
+| Delta | 1–4 Hz |
+| Theta | 4–8 Hz |
+| Alpha | 8–13 Hz |
+| Beta | 13–30 Hz |
+| Low gamma | 30–40 Hz |
+
+Preprocessing now preserves 1–40 Hz (subject to the recording's Nyquist
+frequency). Mu rhythm is not counted as a separate duplicate alpha band:
+although both commonly occupy 8–13 Hz, a meaningful mu feature needs a
+sensorimotor/topographic definition.
+
+**Important:** this changes the model feature vector. Existing model files and
+previously reported metrics were produced with the previous feature definition.
+They must be retrained and re-evaluated before being treated as results from
+the updated pipeline. The historical metrics in this README have not been
+silently replaced.
+
+### Development and quality checks
+
+Install the project and development tools:
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check src tests
+```
+
+GitHub Actions runs the unit tests on Python 3.10 and 3.11.
+
+See [Scientific Scope](docs/scientific_scope.md) for limitations and
+[Contributing](CONTRIBUTING.md) for contribution guidance.
+
+### License and contributions
+
+The existing repository license reserves copyright and does not grant general
+permission to modify or redistribute the project. NeuroTwin is therefore
+publicly viewable, but it should not be described as open source under the
+current license. The license has intentionally not been changed in this
+foundation update.
