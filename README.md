@@ -889,3 +889,33 @@ This repository is actively maintained.
 **NeuroTwin 3.0 — Research Prototype — 2026**
 
 </p>
+
+
+---
+
+## 🧑‍💻 Development
+
+[![Tests](https://github.com/KiarashMehrpour93/NeuroTwin/actions/workflows/tests.yml/badge.svg)](https://github.com/KiarashMehrpour93/NeuroTwin/actions/workflows/tests.yml)
+
+Run the focused unit tests locally:
+
+```bash
+python -m pip install numpy pytest
+python -m pytest -q
+```
+
+The initial automated suite covers adaptive-profile creation, incremental updates,
+similarity, and profile export. GitHub Actions runs these tests on pushes and pull
+requests. A passing unit-test workflow is an engineering check; it is not evidence
+of clinical validity or scientific replication.
+
+See [Contributing](CONTRIBUTING.md) for development guidelines and
+[Scientific Scope](docs/SCIENTIFIC_SCOPE.md) for interpretation and reporting
+limits. Citation metadata is provided in [CITATION.cff](CITATION.cff).
+
+### Research and community contributions
+
+Useful next contributions include independent reproduction of the EEG evaluation,
+leakage-safe subject-wise benchmarking, synthetic test fixtures, dynamic
+connectivity methods, and clear dashboard demonstrations. Please open an issue
+before large architectural changes.
