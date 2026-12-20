@@ -11,7 +11,7 @@ class FakeRaw:
         self.reference_set = False
         self.filter_args = None
 
-    def set_eeg_reference(self, **kwargs):
+    def set_eeg_reference(self, *args, **kwargs):
         self.reference_set = True
         return self
 
