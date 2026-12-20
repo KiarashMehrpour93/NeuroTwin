@@ -5,8 +5,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
-from preprocessing import preprocess_subject
-from features import extract_features, get_labels
+try:  # Support both `python src/train.py` and `python -m src.train`.
+    from .preprocessing import preprocess_subject
+    from .features import extract_features, get_labels
+except ImportError:  # Script execution from the src directory.
+    from preprocessing import preprocess_subject
+    from features import extract_features, get_labels
 
 MODEL_DIR=Path('models'); MODEL_DIR.mkdir(exist_ok=True)
 RESULTS_DIR=Path('results'); RESULTS_DIR.mkdir(exist_ok=True)
