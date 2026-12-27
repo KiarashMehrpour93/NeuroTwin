@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-neurotwin}
+      POSTGRES_USER: ${POSTGRES_USER:-neurotwin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-neurotwin_dev}
+    volumes:
+      - neurotwin_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-neurotwin} -d ${POSTGRES_DB:-neurotwin}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  neurotwin_pg:
